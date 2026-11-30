@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-11-30T04:45:31.401782Z",
+  "_captured_run_id": "r_59799a085d22473c9fd2c67a8fe16d47",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.TOBIN has 20 observations and 5 variables.",
+    "NOTE: PROC CONTENTS data=WORK.TOBIN",
+    "NOTE: PROC PRINT data=WORK.TOBIN",
+    "NOTE: PROC SGPLOT data=WORK.TOBIN"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

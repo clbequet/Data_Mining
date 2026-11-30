@@ -1,0 +1,110 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for TRANSPORT.xls (PROC IMPORT of a local Excel file) */
+5          data work.transport;
+6          input y x;
+7          datalines;
+29         ;
+30         run;
+NOTE: DATA WORK.TRANSPORT
+
+NOTE: Processing inline DATALINES (21 lines)
+
+NOTE: The data set WORK.TRANSPORT has 21 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+31
+32
+33         /* MODELES A CHOIX BINAIRE */
+34         /***************************/
+35
+36         proc contents;
+37         title 'Contenu du fichier TRANSPORT.XLS';
+38         run;
+NOTE: PROC CONTENTS data=WORK.TRANSPORT
+
+39         proc print data=transport;
+40         run;
+NOTE: PROC PRINT data=WORK.TRANSPORT
+
+NOTE: PROC PRINT completed: 21 observations printed, 2 variables
+41         proc means;
+42         title 'Statistiques de base';
+43         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+44         /*XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
+45         /* S1 : Le modèle de probabilité linéaire i.e. OLS  */
+46
+47         proc reg data=transport;
+48         model y=x/clb hcc hccmethod=1;	* utilisation robuste se;
+49         title 'OLS avec robuste se';
+50         output out=olsout p=probaols;
+51         run;
+52
+53         proc print data=olsout;
+NOTE: PROC REG data=WORK.TRANSPORT
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Output dataset WORK.OLSOUT written.
+54         title 'Prévisions avec le modèle de probabilité linéaire (OLS)';
+55         run;
+NOTE: PROC PRINT data=WORK.OLSOUT
+
+NOTE: PROC PRINT completed: 21 observations printed, 3 variables
+56         /*XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX */
+57         /* S2: le modèle  PROBIT  */
+58
+59         proc qlim data=transport outest=estim method=QUANEW;
+60         model y =x/discrete; 			    * discrete pour probit;
+61         output out=probitout xbeta marginal;
+62         title 'Estimations Probit';
+63         run;
+NOTE: PROC QLIM data=WORK.TRANSPORT
+
+NOTE: The data set WORK.ESTIM has 2 observations and 5 variables.
+NOTE: OUTPUT dataset WORK.PROBITOUT created with 21 observations.
+64
+65         /*METHOD=CONGRA DBLDOG NMSIMP NEWRAP NRRIDG QUANEW TRUREG*/
+66
+67         proc print data=probitout (obs=21);
+68         title 'Sortie du probit';
+69         run;
+NOTE: PROC PRINT data=WORK.PROBITOUT
+
+NOTE: PROC PRINT completed: 21 observations printed, 5 variables
+70
+71         /* Effet marginal moyen EMM*/
+72         proc means data=probitout;
+73         var meff_p1_x meff_p2_x;
+74         title 'Effet marginal moyen pour PROBIT';
+75         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+76
+77         /*  Calculs des Valeurs prédites  */
+78         data transport2;
+79         set probitout;
+80         pnormale = probnorm(xbeta_y);  * calcul des probabilités loi normale;
+81         phat = (pnormale >= .5); 		 * phat = 1 si p >= .5;
+82         run;
+NOTE: DATA WORK.TRANSPORT2
+
+
+NOTE: There were 21 observations read from the data set WORK.PROBITOUT.
+NOTE: The data set WORK.TRANSPORT2 has 21 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+83         proc print data=transport2;
+84         run;
+NOTE: PROC PRINT data=WORK.TRANSPORT2
+
+NOTE: PROC PRINT completed: 21 observations printed, 7 variables
+85
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg
+NOTE: ODS plot written: ./ods_output/reg_fitplot.svg

@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-11-30T04:45:31.406591Z",
+  "_captured_run_id": "r_02d00305b37346d6ad685f3d1e88ff1b",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.M1 has 15 observations and 6 variables.",
+    "NOTE: PROC SORT data=WORK.M1",
+    "NOTE: PROC CORR data=WORK.M1",
+    "NOTE: PROC REG data=WORK.M1"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

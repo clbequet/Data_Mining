@@ -1,0 +1,99 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for EDUCATION.xls (PROC IMPORT of a local Excel file) */
+5          data work.education;
+6          input y niveau;
+7          datalines;
+28         ;
+29         run;
+NOTE: DATA WORK.EDUCATION
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: The data set WORK.EDUCATION has 20 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+30
+31
+32         /* Probit ordonné*/
+33         /*XXXXXXXXXXXXXXXX*/
+34         PROC contents data=education (obs=5);
+35         RUN;
+NOTE: PROC CONTENTS data=WORK.EDUCATION
+
+36         /* Lecture et élimination de data */
+37         data EDUCATION1;
+38         set education;
+39         keep y niveau;
+40         run;
+NOTE: DATA WORK.EDUCATION1
+
+
+NOTE: There were 20 observations read from the data set WORK.EDUCATION.
+NOTE: The data set WORK.EDUCATION1 has 20 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+41         proc print data=education1 (obs=5);
+42         title 'Education observations';
+43         run;
+NOTE: PROC PRINT data=WORK.EDUCATION1
+
+NOTE: PROC PRINT completed: 5 observations printed, 2 variables
+44
+45         /* Ajout d'observations */
+46         data more;
+47         input y niveau;
+48         datalines;
+51         ;
+52         run;
+NOTE: DATA WORK.MORE
+
+NOTE: Processing inline DATALINES (2 lines)
+
+NOTE: The data set WORK.MORE has 2 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+53         data pse;
+54         set education1 more;
+55         run;
+NOTE: DATA WORK.PSE
+
+
+NOTE: There were 20 observations read from the data set WORK.EDUCATION1.
+NOTE: There were 2 observations read from the data set WORK.MORE.
+NOTE: The data set WORK.PSE has 22 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+56
+57         /* Estimation probit ordonné*/
+58         proc qlim data=pse;
+59         model y = niveau / discrete(d=logit) limit1=varying; *(d=normal);
+60         output out=pseout proball marginal;
+61         title 'Estimation probit ordonné';
+62         run;
+NOTE: PROC QLIM data=WORK.PSE
+
+NOTE: OUTPUT dataset WORK.PSEOUT created with 22 observations.
+63
+64         proc print data=pseout;
+65         where y = .;
+66         title 'Sortie proba et effets marginaux';
+67         run;
+NOTE: PROC PRINT data=WORK.PSEOUT
+
+NOTE: PROC PRINT completed: 2 observations printed, 8 variables
+68
+69         proc means data=pseout;
+70         var meff_p1_niveau meff_p2_niveau meff_p3_niveau;
+71         where y ne .;
+72         title 'Effets marginaux moyens';
+73         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+74

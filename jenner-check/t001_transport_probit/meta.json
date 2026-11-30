@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_transport_probit",
+  "source_file": "ECONOMETRIE DES CHOIX DISCRETS/TD/SAS/TRANSPORT.sas",
+  "source_blob_sha": "0a64c91fbf88364e58d5374ff113fe5292f12714",
+  "source_commit": "d99aedc60b19de9838cd711ff4276519c732a4a0",
+  "notes": "Linear probability model, probit and marginal effects on a binary transport choice; PROC IMPORT of the Excel file replaced by a 21-row inline stand-in; analysis steps unchanged."
+}

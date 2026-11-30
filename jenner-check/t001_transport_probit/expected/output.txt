@@ -1,0 +1,239 @@
+                                            Contenu du fichier TRANSPORT.XLS       04:44 Monday, November 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.TRANSPORT         Observations          21
+                          Member Type          DATA                   Variables             2
+                          Engine               PARQUET                Indexes               0
+                          Created              11/30/2026 04:44:49    Deleted Observations  0
+                          Last Modified        11/30/2026 04:44:49    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                             Engine/Host Dependent Information
+
+Filename           /tmp/work/r_85cf45a5d92d46149a034a7bc13af38d/work/7c5470df-511b-4917-b4d3-5faddc4c9bfd/transport.parquet
+Inode Number       908740
+Access Permission  rw-r--r--
+File Size (bytes)  1508
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                              #    Variable    Type    Len
+
+                                              2    x           Num       8
+                                              1    y           Num       8
+
+                                            Contenu du fichier TRANSPORT.XLS       04:44 Monday, November 30, 2026     2
+
+                                                     Obs    y     x
+
+                                                       1    0     5
+                                                       2    0     8
+                                                       3    0    12
+                                                       4    0    15
+                                                       5    1     3
+                                                       6    0    20
+                                                       7    1    10
+                                                       8    0    25
+                                                       9    1    14
+                                                      10    0    18
+                                                      11    1    22
+                                                      12    0    30
+                                                      13    1    28
+                                                      14    1    35
+                                                      15    0     9
+                                                      16    1    40
+                                                      17    1    16
+                                                      18    0     6
+                                                      19    1    33
+                                                      20    1    45
+                                                      21    1    24
+
+                                                  Statistiques de base             04:44 Monday, November 30, 2026     3
+
+                                                  The MEANS Procedure
+
+                     Variable     N            Mean         Std Dev         Minimum         Maximum
+                     ------------------------------------------------------------------------------
+                     y           21       0.5238095       0.5117663       0.0000000       1.0000000
+                     x           21      19.9047619      11.9327481       3.0000000      45.0000000
+                     ------------------------------------------------------------------------------
+
+                                                  OLS avec robuste se              04:44 Monday, November 30, 2026     4
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                 Dependent Variable: y                                                  
+
+                                         Number of Observations Read        21
+                                         Number of Observations Used        21
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   0.91504   0.91504      4.02    0.0594
+                           Error                  19   4.32306   0.22753                    
+                           Corrected Total        20   5.23810                              
+
+                               Root MSE             0.47700    R-Square            0.1747
+                               Dependent Mean       0.52381    Adj R-Sq            0.1313
+                               Coeff Var           91.06368
+
+                                                                               Parameter Estimates                                                                               
+
+                                                                     Heteroscedasticity Consistent     95% Confidence Limits  Heteroscedasticity Consistent 95% Confidence Limits
+Variable         DF  Estimate  Standard Error   t Value  Pr > |t|  Standard Error   t Value  Pr > |t|        Lower     Upper                      Lower                     Upper
+---------  --------  --------  --------------  --------  --------  --------------  --------  --------  -----------  --------  -------------------------  ------------------------
+Intercept         1   0.16701         0.20613      0.81    0.4278         0.20646      0.81    0.4286     -0.26442   0.59845                   -0.26511                   0.59913
+x                 1   0.01793         0.00894      2.01    0.0594         0.00737      2.43    0.0251  -0.00078321   0.03663                    0.00250                   0.03335
+
+                                Prévisions avec le modèle de probabilité linéaire (OLS)                                5
+                                                                                   04:44 Monday, November 30, 2026
+
+                                               Obs    y     x    probaols
+
+                                                 1    0     5     0.25664
+                                                 2    0     8     0.31041
+                                                 3    0    12     0.38211
+                                                 4    0    15     0.43589
+                                                 5    1     3     0.22079
+                                                 6    0    20     0.52552
+                                                 7    1    10     0.34626
+                                                 8    0    25     0.61514
+                                                 9    1    14     0.41797
+                                                10    0    18     0.48967
+                                                11    1    22     0.56137
+                                                12    0    30     0.70477
+                                                13    1    28     0.66892
+                                                14    1    35     0.79440
+                                                15    0     9     0.32834
+                                                16    1    40     0.88402
+                                                17    1    16     0.45382
+                                                18    0     6     0.27456
+                                                19    1    33     0.75854
+                                                20    1    45     0.97365
+                                                21    1    24     0.59722
+
+                                                   Estimations Probit              04:44 Monday, November 30, 2026     6
+
+
+                                                   The QLIM Procedure
+
+                     Data: WORK.TRANSPORT
+                     Dependent Variable: y
+                     Model Type: Discrete
+
+                                            Discrete Response Profile of y   
+
+                                             Index     Value  Total Frequency
+                                          --------  --------  ---------------
+                                                 1         0               10
+                                                 2         1               11
+
+                     Model Fit Summary
+
+          Number of Endogenous Variables               1
+          Endogenous Variable                          y
+          Number of Observations                      21
+          Log Likelihood                       -12.52099
+          Maximum Absolute Gradient           9.59346E-9
+          Number of Iterations                         4
+          Optimization Method               Quasi-Newton
+          AIC                                   29.04199
+          Schwarz Criterion                     31.13103
+
+                                               Goodness-of-Fit Measures                                
+
+                                                   Measure     Value                            Formula
+                ------------------------------------------  --------  ---------------------------------
+                                      Likelihood Ratio (R)  4.022559                 2 * (LogL - LogL0)
+                                      Upper Bound of R (U)  29.06454                        - 2 * LogL0
+                                            Aldrich-Nelson  0.160757                          R / (R+N)
+                                             Cragg-Uhler 1  0.174322                      1 - exp(-R/N)
+                                             Cragg-Uhler 2  0.232605      (1-exp(-R/N)) / (1-exp(-U/N))
+                                                  Estrella  0.186307                  1 - (1-R/U)^(U/N)
+                                         Adjusted Estrella  0.001074  1 - ((LogL-K)/LogL0)^(-2/N*LogL0)
+                                            McFadden's LRI  0.138401                              R / U
+                                          Veall-Zimmermann  0.276909          (R * (U+N)) / (U * (R+N))
+                                          McKelvey-Zavoina  0.270499                                   
+                N = # of observations, K = # of regressors                                             
+
+                     Parameter Estimates
+
+          Parameter      Estimate    StdErr      t Value   Pr > |t|
+          --------------------------------------------------------
+          Intercept         -0.9436     0.5926     -1.59    0.1113
+          x                  0.0523     0.0280      1.87    0.0615
+
+
+                                                    Sortie du probit               04:44 Monday, November 30, 2026     7
+
+                                                                               MEFF_
+                                  Obs    y     x     XBETA_y    MEFF_P1_x      P2_x
+
+                                    1    0     5    -0.68214    -0.016531    0.016531
+                                    2    0     8    -0.52527    -0.018173    0.018173
+                                    3    0    12    -0.31611    -0.019844    0.019844
+                                    4    0    15    -0.15924    -0.020598    0.020598
+                                    5    1     3    -0.78673    -0.015309    0.015309
+                                    6    0    20     0.10222    -0.020752    0.020752
+                                    7    1    10    -0.42069    -0.019094    0.019094
+                                    8    0    25     0.36367    -0.019526    0.019526
+                                    9    1    14    -0.21153    -0.020399    0.020399
+                                   10    0    18    -0.00237    -0.020861    0.020861
+                                   11    1    22     0.20680    -0.020420    0.020420
+                                   12    0    30     0.62512    -0.017158    0.017158
+                                   13    1    28     0.52054    -0.018218    0.018218
+                                   14    1    35     0.88657    -0.014082    0.014082
+                                   15    0     9    -0.47298    -0.018653    0.018653
+                                   16    1    40     1.14803    -0.010793    0.010793
+                                   17    1    16    -0.10695    -0.020742    0.020742
+                                   18    0     6    -0.62985    -0.017108    0.017108
+                                   19    1    33     0.78199    -0.015365    0.015365
+                                   20    1    45     1.40948    -0.007726    0.007726
+                                   21    1    24     0.31138    -0.019874    0.019874
+
+                                            Effet marginal moyen pour PROBIT       04:44 Monday, November 30, 2026     8
+
+                                                  The MEANS Procedure
+
+                    Variable      N            Mean         Std Dev         Minimum         Maximum
+                    -------------------------------------------------------------------------------
+                    MEFF_P1_x    21      -0.0176774       0.0034720      -0.0208609      -0.0077258
+                    MEFF_P2_x    21       0.0176774       0.0034720       0.0077258       0.0208609
+                    -------------------------------------------------------------------------------
+
+                                            Effet marginal moyen pour PROBIT       04:44 Monday, November 30, 2026     9
+
+                                                                     MEFF_
+                        Obs    y     x     XBETA_y    MEFF_P1_x      P2_x      pnormale    phat
+
+                          1    0     5    -0.68214    -0.016531    0.016531     0.24757      0
+                          2    0     8    -0.52527    -0.018173    0.018173     0.29970      0
+                          3    0    12    -0.31611    -0.019844    0.019844     0.37596      0
+                          4    0    15    -0.15924    -0.020598    0.020598     0.43674      0
+                          5    1     3    -0.78673    -0.015309    0.015309     0.21572      0
+                          6    0    20     0.10222    -0.020752    0.020752     0.54071      1
+                          7    1    10    -0.42069    -0.019094    0.019094     0.33699      0
+                          8    0    25     0.36367    -0.019526    0.019526     0.64195      1
+                          9    1    14    -0.21153    -0.020399    0.020399     0.41624      0
+                         10    0    18    -0.00237    -0.020861    0.020861     0.49906      0
+                         11    1    22     0.20680    -0.020420    0.020420     0.58192      1
+                         12    0    30     0.62512    -0.017158    0.017158     0.73405      1
+                         13    1    28     0.52054    -0.018218    0.018218     0.69866      1
+                         14    1    35     0.88657    -0.014082    0.014082     0.81235      1
+                         15    0     9    -0.47298    -0.018653    0.018653     0.31811      0
+                         16    1    40     1.14803    -0.010793    0.010793     0.87452      1
+                         17    1    16    -0.10695    -0.020742    0.020742     0.45742      0
+                         18    0     6    -0.62985    -0.017108    0.017108     0.26440      0
+                         19    1    33     0.78199    -0.015365    0.015365     0.78289      1
+                         20    1    45     1.40948    -0.007726    0.007726     0.92065      1
+                         21    1    24     0.31138    -0.019874    0.019874     0.62224      1
+

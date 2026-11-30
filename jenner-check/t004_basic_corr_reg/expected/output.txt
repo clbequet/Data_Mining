@@ -1,0 +1,144 @@
+                                                   The Jenner System               04:45 Monday, November 30, 2026     1
+
+                                                   The CORR Procedure
+
+                                   4  Variables:  poids    taille   age      pointure
+
+
+                                                   Simple Statistics
+
+                     Variable         N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                     poids           15    66.20000    13.30521   993.00000    49.00000    90.00000
+                     taille          15   171.86667    10.90129        2578   158.00000   190.00000
+                     age             15    20.53333     1.30201   308.00000    19.00000    23.00000
+                     pointure        15    40.33333     2.99205   605.00000    36.00000    45.00000
+
+
+                                        Pearson Correlation Coefficients, N = 15
+                                              Prob > |r| under H0: Rho=0
+
+                                             poids        taille           age      pointure
+
+                            poids          1.00000       0.99792       0.86752       0.98863
+                                                          <.0001        <.0001        <.0001
+
+                            taille         0.99792       1.00000       0.87598       0.98911
+                                            <.0001                      <.0001        <.0001
+
+                            age            0.86752       0.87598       1.00000       0.83120
+                                            <.0001        <.0001                      0.0001
+
+                            pointure       0.98863       0.98911       0.83120       1.00000
+                                            <.0001        <.0001        0.0001
+                                                 Regression simple GR4             04:45 Monday, November 30, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: poids                                                
+
+                                         Number of Observations Read        15
+                                         Number of Observations Used        15
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   1  2468.12207  2468.12207   3121.79    <.0001
+                         Error                  13    10.27793     0.79061                    
+                         Corrected Total        14  2478.40000                                
+
+                               Root MSE             0.88916    R-Square            0.9959
+                               Dependent Mean      66.20000    Adj R-Sq            0.9955
+                               Coeff Var            1.34315
+
+                                                                                                                                                                                       Parameter Estimates                                                                                                                                                                                        
+
+                                                                                                                                                                                                                                                                                     Heteroscedasticity Consistent     95% Confidence Limits   Heteroscedasticity Consistent 95% Confidence Limits
+Variable         DF    Estimate  Standard Error   t Value  Pr > |t|   Type I SS  Type II SS  Squared Semi-partial Corr Type I  Squared Partial Corr Type I  Squared Semi-partial Corr Type II  Squared Partial Corr Type II  Standardized Estimate  Tolerance  Variance Inflation  Standard Error   t Value  Pr > |t|       Lower       Upper                      Lower                     Upper
+---------  --------  ----------  --------------  --------  --------  ----------  ----------  --------------------------------  ---------------------------  ---------------------------------  ----------------------------  ---------------------  ---------  ------------------  --------------  --------  --------  ----------  ----------  -------------------------  ------------------------
+Intercept         1  -143.13079         3.75357    -38.13    <.0001       65737  1149.57902                                 .                            .                                  .                             .                      0          .                   0         3.79711    -37.69    <.0001  -151.23989  -135.02169                 -151.33395                -134.92763
+taille            1     1.21798         0.02180     55.87    <.0001  2468.12207  2468.12207                           0.99585                      0.99585                            0.99585                       0.99585                0.99792    1.00000             1.00000         0.02271     53.63    <.0001     1.17089     1.26508                    1.16892                   1.26705
+
+                                                Correlation of Estimates   
+
+                                             Variable   Intercept    taille
+                                             ---------  ---------  --------
+                                             Intercept     1.0000   -0.9981
+                                             taille       -0.9981    1.0000
+
+                                                Covariance of Estimates       
+
+                                         Variable      Intercept        taille
+                                         ---------  ------------  ------------
+                                         Intercept   14.08930518  -0.081671438
+                                         taille     -0.081671438  0.0004752023
+
+                                 Heteroscedasticity Consistent Covariance of Estimates
+
+                                 Variable   Intercept    taille
+                                 ---------  ---------  --------
+                                 Intercept   14.41806  -0.08613
+                                 taille      -0.08613   0.00052
+
+                                            Model Crossproducts X'X X'Y Y'Y         
+
+                                   Variable    Intercept        taille         poids
+                                   ---------  ----------  ------------  ------------
+                                   Intercept    15.00000    2578.00000     993.00000
+                                   taille     2578.00000  444736.00000  172690.00000
+                                   poids       993.00000  172690.00000   68215.00000
+
+                                       X'X Inverse, Parameter Estimates, and SSE 
+
+                                      Variable    Intercept    taille       poids
+                                      ---------  ----------  --------  ----------
+                                      Intercept    17.82080  -0.10330  -143.13079
+                                      taille       -0.10330   0.00060     1.21798
+                                      poids      -143.13079   1.21798    10.27793
+
+                                     Test of First and Second Moment Specification
+
+                                           DF  Chi-Square  Pr > ChiSq
+                                     --------  ----------  ----------
+                                            2        2.94      0.2301
+
+                                            Sequential Parameter Estimates 
+
+                                            Entered     Intercept    taille
+                                            ---------  ----------  --------
+                                            Intercept    66.20000         .
+                                            taille     -143.13079   1.21798
+
+                                                   Output Statistics                                                    
+
+                                             95% CL Mean        95% CL Predict
+                                     Std                                                                                
+                                   Error                                                         Std                    
+          Dependent  Predicted      Mean                                                       Error   Student          
+     Obs   Variable      Value   Predict                                          Residual  Residual  Residual  Cook's D
+--------  ---------  ---------  --------  --------  --------  --------  --------  --------  --------  --------  --------
+       1         52    51.7466    0.3459   50.9994   52.4938   49.6855   53.8077    0.2534     0.819     0.309     0.009
+       2         58    57.8365    0.2741   57.2444   58.4286   55.8264   59.8466    0.1635     0.846     0.193     0.002
+       3         49    49.3106    0.3796   48.4906   50.1307   47.2220   51.3993   -0.3106     0.804    -0.386     0.017
+       4         61    61.4905    0.2446   60.9621   62.0188   59.4982   63.4827   -0.4905     0.855    -0.574     0.013
+       5         55    54.1826    0.3146   53.5029   54.8622   52.1450   56.2202    0.8174     0.832     0.983     0.069
+       6         63    63.9264    0.2332   63.4227   64.4301   61.9406   65.9123   -0.9264     0.858    -1.080     0.043
+       7         57    56.6185    0.2866   55.9995   57.2376   54.6003   58.6367    0.3815     0.842     0.453     0.012
+       8         50    50.5286    0.3625   49.7456   51.3117   48.4542   52.6030   -0.5286     0.812    -0.651     0.042
+       9         75    76.1063    0.2901   75.4796   76.7329   74.0857   78.1268   -1.1063     0.841    -1.316     0.103
+      10         82    82.1962    0.3670   81.4034   82.9890   80.1181   84.2743   -0.1962     0.810    -0.242     0.006
+      11         70    70.0163    0.2395   69.4989   70.5338   68.0270   72.0057   -0.0163     0.856    -0.019     0.000
+      12         90    88.2861    0.4571   87.2985   89.2737   86.1262   90.4460    1.7139     0.763     2.247     0.907
+      13         78    78.5422    0.3186   77.8540   79.2305   76.5017   80.5827   -0.5422     0.830    -0.653     0.031
+      14         68    66.3624    0.2296   65.8664   66.8584   64.3785   68.3463    1.6376     0.859     1.906     0.130
+      15         85    85.8501    0.4200   84.9428   86.7575   83.7257   87.9746   -0.8501     0.784    -1.085     0.169
+
+                                                  Residual Statistics          
+
+                                       
+                                        Sum of Residuals                      0
+                                        Sum of Squared Residuals       10.27793
+                                        Predicted Residual SS (PRESS)  14.67273
+

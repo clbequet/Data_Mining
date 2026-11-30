@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_basic_corr_reg",
+  "source_file": "ANALYSE ECONOMIQUE ET METHODES/COURS/PRGBASIC.sas",
+  "source_blob_sha": "afbed3ce60f7ceed1c545511c12628fd7332c9fb",
+  "source_commit": "d99aedc60b19de9838cd711ff4276519c732a4a0",
+  "notes": "PROC SORT, PROC CORR and PROC REG with plots (questions 3-4 of the course script); PROC IMPORT replaced by a 15-row inline stand-in."
+}
