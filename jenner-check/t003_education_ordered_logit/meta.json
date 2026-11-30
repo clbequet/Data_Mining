@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_education_ordered_logit",
+  "source_file": "ECONOMETRIE DES CHOIX DISCRETS/TD/SAS/EDUCATION2.sas",
+  "source_blob_sha": "109f5b2ebce3c09f88f354a61a7e65c26ecc0a11",
+  "source_commit": "d99aedc60b19de9838cd711ff4276519c732a4a0",
+  "notes": "Ordered logit with PROC QLIM and out-of-sample prediction rows; PROC IMPORT replaced by a 20-row inline stand-in; analysis unchanged."
+}

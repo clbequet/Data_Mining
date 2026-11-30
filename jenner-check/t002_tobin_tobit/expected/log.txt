@@ -1,0 +1,92 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for TOBIN.xls (PROC IMPORT of a local Excel file) */
+5          data work.tobin;
+6          input heure se exper agee enf6;
+7          datalines;
+28         ;
+29         run;
+NOTE: DATA WORK.TOBIN
+
+NOTE: Processing inline DATALINES (20 lines)
+
+NOTE: The data set WORK.TOBIN has 20 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+30
+31         RUN;
+32
+33         /* Modèle de régression : TOBIT censuré*/
+34
+35         proc contents data=tobin;
+36         title 'Fichier des données';
+37         run;
+NOTE: PROC CONTENTS data=WORK.TOBIN
+
+38         proc print data=tobin(obs=50);
+39         run;
+NOTE: PROC PRINT data=WORK.TOBIN
+
+NOTE: PROC PRINT completed: 20 observations printed, 5 variables
+40
+41         /* Histogramme  */
+42         proc sgplot data=tobin;
+43         title "Nb d'heures de travail de l'épouse en 2005";
+44         histogram heure / scale=count;
+45         run;
+NOTE: PROC SGPLOT data=WORK.TOBIN
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+46
+47         /* OLS sur toutes les  observations */
+48         proc reg data=tobin;
+49         model heure = se exper agee enf6;
+50         title 'Estimation OLS heures travaillées toutes observations';
+51         run;
+52
+53         /* OLS sur observations censurées */
+54         proc reg data=tobin ;
+NOTE: PROC REG data=WORK.TOBIN
+
+NOTE: PROC REG: processed 1 job(s) in batch
+55         model heure = se exper agee enf6;
+56         where heure>0;
+57         title 'Estimation OLS heures travaillées sur données censurées';
+58         run;
+59
+60         /* Estimation tobit */
+61
+62         proc qlim data=tobin outest=estim;
+NOTE: PROC REG data=WORK.TOBIN
+
+NOTE: PROC REG: processed 1 job(s) in batch
+63         model heure = se exper agee enf6;
+64         endogenous heure ~ censored(lb=0);
+65         output out=tobit marginal;
+66         title 'Estimations tobit';
+67         run;
+NOTE: PROC QLIM data=WORK.TOBIN
+
+NOTE: The data set WORK.ESTIM has 2 observations and 9 variables.
+NOTE: OUTPUT dataset WORK.TOBIT created with 20 observations.
+68
+69         proc means data=tobit;
+70         title 'tobit effets marginaux moyens';
+71         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+72         proc contents data=estim;
+73         run;
+NOTE: PROC CONTENTS data=WORK.ESTIM
+
+74         proc print data=estim;
+NOTE: PROC PRINT data=WORK.ESTIM
+
+NOTE: PROC PRINT completed: 2 observations printed, 9 variables
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics1.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals1.svg

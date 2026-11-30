@@ -1,0 +1,66 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for DATAbase 2022-2023.XLSX (PROC IMPORT of a local Excel file) */
+5          data work.m1;
+6          input obs genre $ poids taille age pointure;
+7          datalines;
+23         ;
+24         run;
+NOTE: DATA WORK.M1
+
+NOTE: Processing inline DATALINES (15 lines)
+
+NOTE: The data set WORK.M1 has 15 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+25
+26         /*QUESTION 3 : CORRELATION */
+27         proc sort data=m1;
+28         by genre;
+29         run;
+NOTE: PROC SORT data=WORK.M1
+
+NOTE: There were 15 observations read from the data set WORK.M1.
+NOTE: The data set WORK.M1 has 15 observations and 6 variables.
+NOTE: PROC SORT statement used.
+30
+31
+32         PROC CORR data=m1;
+33         VAR poids taille age POINTURE;
+34         *where m1="IEE";
+35         *by genre;
+36         RUN;
+NOTE: PROC CORR data=WORK.M1
+
+37
+38         /*QUESTION 4 : ESTIMATION  ET NUAGE DE POINTS AVEC DROITE DE REGRESSION
+39         EQUATION ESTIMEE : POIDS = A*TAILLE + B */
+40
+41         PROC REG data=M1 outest=coef;;
+42         MODEL poids = taille /all;
+43         PLOT poids*taille;
+44
+45         plot poids*taille / conf;
+46         plot poids*taille / pred;
+47
+48         SYMBOL1 v=dot;
+49         TITLE color=red height=3 "Regression simple GR4";
+50         OUTPUT OUT=file1 P=prev R=res1;
+51         *where m1="N4E";
+52         *by genre;
+53         RUN;
+NOTE: PROC REG data=WORK.M1
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Output dataset WORK.FILE1 written.
+NOTE: OUTEST dataset WORK.COEF written with 1 observations.
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg
+NOTE: ODS plot written: ./ods_output/reg_fitplot.svg
+NOTE: ODS plot written: ./ods_output/reg_residualchart.svg
+NOTE: ODS plot written: ./ods_output/reg_plot.svg
+NOTE: ODS plot written: ./ods_output/reg_plot1.svg
+NOTE: ODS plot written: ./ods_output/reg_plot2.svg

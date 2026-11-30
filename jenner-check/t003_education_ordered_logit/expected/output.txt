@@ -1,0 +1,114 @@
+                                                   The Jenner System               04:45 Monday, November 30, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.EDUCATION         Observations          20
+                          Member Type          DATA                   Variables             2
+                          Engine               PARQUET                Indexes               0
+                          Created              11/30/2026 04:45:01    Deleted Observations  0
+                          Last Modified        11/30/2026 04:45:01    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                             Engine/Host Dependent Information
+
+Filename           /tmp/work/r_ee5d4bbf0cf145a5ade919b78595e744/work/1e8f224c-aa91-4a07-8eb3-79efd5cb2caf/education.parquet
+Inode Number       908740
+Access Permission  rw-r--r--
+File Size (bytes)  1624
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                              #    Variable    Type    Len
+
+                                              2    niveau      Num       8
+                                              1    y           Num       8
+
+                                                 Education observations            04:45 Monday, November 30, 2026     2
+
+                                                   Obs    y    niveau
+
+                                                    1     1      1.2
+                                                    2     2      0.8
+                                                    3     1      2.1
+                                                    4     2      3.5
+                                                    5     1      4.2
+
+                                               Estimation probit ordonné           04:45 Monday, November 30, 2026     3
+
+
+                                                   The QLIM Procedure
+
+                     Data: WORK.PSE
+                     Dependent Variable: y
+                     Model Type: Discrete
+
+                                            Discrete Response Profile of y   
+
+                                             Index     Value  Total Frequency
+                                          --------  --------  ---------------
+                                                 1         1                6
+                                                 2         2                8
+                                                 3         3                6
+
+                     Model Fit Summary
+
+          Number of Endogenous Variables               1
+          Endogenous Variable                          y
+          Number of Observations                      20
+          Log Likelihood                       -16.89555
+          Maximum Absolute Gradient           7.97792E-9
+          Number of Iterations                         7
+          Optimization Method               Quasi-Newton
+          AIC                                   39.79110
+          Schwarz Criterion                     42.77830
+
+                                               Goodness-of-Fit Measures                                
+
+                                                   Measure     Value                            Formula
+                ------------------------------------------  --------  ---------------------------------
+                                      Likelihood Ratio (R)  9.764895                 2 * (LogL - LogL0)
+                                      Upper Bound of R (U)    43.556                        - 2 * LogL0
+                                            Aldrich-Nelson  0.328068                          R / (R+N)
+                                             Cragg-Uhler 1  0.386297                      1 - exp(-R/N)
+                                             Cragg-Uhler 2  0.435653      (1-exp(-R/N)) / (1-exp(-U/N))
+                                                  Estrella  0.424683                  1 - (1-R/U)^(U/N)
+                                         Adjusted Estrella  0.178712  1 - ((LogL-K)/LogL0)^(-2/N*LogL0)
+                                            McFadden's LRI  0.224192                              R / U
+                                          Veall-Zimmermann  0.478709          (R * (U+N)) / (U * (R+N))
+                                          McKelvey-Zavoina  0.418736                                   
+                N = # of observations, K = # of regressors                                             
+
+                     Parameter Estimates
+
+          Parameter      Estimate    StdErr      t Value   Pr > |t|
+          --------------------------------------------------------
+          niveau             0.7083     0.2651      2.67    0.0075
+          _Limit1            1.6736     1.0342      1.62    0.1056
+          _Limit2            4.2589     1.4721      2.89    0.0038
+
+
+                                            Sortie proba et effets marginaux       04:45 Monday, November 30, 2026     4
+
+                                                                                                 MEFF_
+                                                                        MEFF_P1_    MEFF_P2_      P3_
+                 Obs    y    niveau    PROB1_y    PROB2_y    PROB3_y     niveau      niveau      niveau
+
+                  21    .     6.640    0.04610    0.34459    0.60932    -0.03115    -0.13747    0.16862
+                  22    .     2.635    0.45192    0.46432    0.08375    -0.17545     0.12109    0.05436
+
+                                                Effets marginaux moyens            04:45 Monday, November 30, 2026     5
+
+                                                  The MEANS Procedure
+
+                  Variable           N            Mean         Std Dev         Minimum         Maximum
+                  ------------------------------------------------------------------------------------
+                  MEFF_P1_niveau    20      -0.1066206       0.0600091      -0.1766645      -0.0117624
+                  MEFF_P2_niveau    20       0.0064857       0.1090109      -0.1359064       0.1378039
+                  MEFF_P3_niveau    20       0.1001350       0.0553056       0.0168015       0.1770793
+                  ------------------------------------------------------------------------------------
+

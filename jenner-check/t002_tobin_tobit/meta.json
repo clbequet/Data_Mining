@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_tobin_tobit",
+  "source_file": "ECONOMETRIE DES CHOIX DISCRETS/TD/SAS/TOBIN.sas",
+  "source_blob_sha": "fe971796f9fda330ed8691a78b3b9ae6d4ee8a55",
+  "source_commit": "d99aedc60b19de9838cd711ff4276519c732a4a0",
+  "notes": "OLS and tobit (PROC QLIM, censored at 0) on hours worked; PROC IMPORT replaced by a 20-row inline stand-in; script lines through PROC PRINT of estim unchanged."
+}
